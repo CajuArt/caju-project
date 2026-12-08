@@ -261,6 +261,10 @@ input:focus {
 
     .cal {
         padding: 15px;
+    }
+
+    .prop{
+        margin: 15% auto 35px;
 
     }
 
