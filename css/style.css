@@ -1,0 +1,277 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* =========================
+   RESET E CONFIGURAÇÕES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: #ffffff;
+
+    background-image: url("../img/bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: "Open Sans", sans-serif;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.title {
+    width: 100%;
+    padding: 15px 2%;
+
+    color: #FB4112;
+    background-image: linear-gradient(to bottom, #000, #0000);
+
+    font-family: "Open Sans", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+
+    box-shadow: inset 0 0 35px #000;
+    position:fixed;
+    top:0;
+}
+
+.prop {
+    width: min(90%, 700px);
+
+    margin: 8% auto 35px;
+
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-align: center;
+    text-indent: 15px;
+    text-shadow: 0 0 3px #000;
+}
+
+/* =========================
+   CONTAINER PRINCIPAL
+========================= */
+
+.content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 15px 40px;
+}
+
+.cal {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+        "subs"
+        "dog"
+        "preco"
+        "info";
+
+    gap: 15px;
+
+    width: min(100%, 760px);
+    padding: 25px;
+
+    background: #111;
+    border-radius: 15px;
+
+    box-shadow: 1px 2px 15px #000;
+}
+
+/* =========================
+   TÍTULO DO PRODUTO
+========================= */
+
+.subs {
+    grid-area: subs;
+
+    padding: 5px;
+
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* =========================
+   IMAGEM
+========================= */
+
+.dog {
+    grid-area: dog;
+
+    display: block;
+
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+
+    margin: auto;
+    object-fit: contain;
+
+    border-radius: 10px;
+}
+
+/* =========================
+   PREÇO
+========================= */
+
+.preco {
+    grid-area: preco;
+
+    color: #FB4112;
+
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    text-align: center;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+#info {
+    grid-area: info;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    width: 100%;
+}
+
+input {
+    width: 100%;
+    padding: 16px 10px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #333;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 18px;
+
+    margin: 0;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+input:focus {
+    outline: 2px solid #FB4112;
+}
+
+/* =========================
+   BOTÃO
+========================= */
+
+.btn {
+    width: 100%;
+    padding: 18px 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #FB4112;
+    color: #fff;
+
+    font-family: "Open Sans", sans-serif;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-weight: 600;
+
+    text-shadow: 0 0 3px #000;
+    box-shadow: 2px 3px 7px #000;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    box-shadow: inset 0 0 10px #aa0000;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 700px) {
+
+    .cal {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+        grid-template-areas:
+            "subs subs"
+            "dog info"
+            "preco info";
+
+        align-items: center;
+        column-gap: 30px;
+        row-gap: 20px;
+
+        padding: 35px;
+    }
+
+    .dog {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .preco {
+        align-self: start;
+    }
+
+    #info {
+        align-self: center;
+    }
+
+}
+
+/* =========================
+   TELAS MUITO PEQUENAS
+========================= */
+
+@media (max-width: 380px) {
+
+    .cal {
+        padding: 15px;
+
+    }
+
+    input {
+        font-size: 16px;
+        padding: 14px 10px;
+    }
+
+    .btn {
+        padding: 15px 10px;
+    }
+
+}
+
