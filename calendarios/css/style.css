@@ -257,14 +257,14 @@ input:focus {
    TELAS MUITO PEQUENAS
 ========================= */
 
-@media (max-width: 380px) {
+@media (max-width: 450px) {
 
     .cal {
         padding: 15px;
     }
 
     .prop{
-        margin: 15% auto 35px;
+        margin: 10vh auto 35px;
 
     }
 
