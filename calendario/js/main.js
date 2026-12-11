@@ -1,38 +1,59 @@
+
 const info = document.querySelector("#info")
-const cpf = document.querySelector("#cpf")
+const cpm = document.querySelector(".cupom")
+const preco = document.querySelector(".preco")
 
-cpf.addEventListener("input", (e)=>{
-    let val = e.target.value
+const precoOriginal = 98;
 
-    val = val.replace(/\D/g, "")
-    
-    val = val.substring(0, 11)
-    val = val.replace(/^(\d{3})(\d)/, '$1.$2')
-    val = val.replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
-    val = val.replace(/\.(\d{3})(\d)/, ".$1-$2")
+const descontos = {
+    FLORZINHA: 20,
+    VITYEVOLT: 20,
+    CDALMATA: 15
+};
 
-    e.target.value = val
+// Aplicação do desconto
+cpm.addEventListener("input", () => {
+    const cupom = cpm.value.trim().toUpperCase();
 
-})
+    if (cupom in descontos) {
+        const porcentagem = descontos[cupom];
+        const valor = precoOriginal * (1 - porcentagem / 100);
 
+        preco.textContent = valor.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    } else {
+        preco.textContent = precoOriginal.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    }
+});
+
+// Preenchimento automático pelo link
+const parametros = new URLSearchParams(window.location.search);
+const cupomURL = parametros.get("cupom");
+
+if (cupomURL) {
+    cpm.value = cupomURL;
+    cpm.dispatchEvent(new Event("input"));
+}
+
+// Envio do pedido
 info.addEventListener("submit", (e)=>{
     e.preventDefault()
 
     const dados = Object.fromEntries(
         new FormData(info).entries()
     )
-    const valcpf = cpf.value
 
-    if(valcpf && !validarCPF(valcpf)){
-        cpf.value = ""
-        cpf.placeholder = "CPF Inválido"
-        return
-    }
     const msg = `*NOVO PEDIDO*
 
 *Nome:* ${dados.nome}
-*CPF:* ${dados.cpf}
-*Endereço:* ${dados.cep}`
+*Endereço:* ${dados.cep}
+*Indicação de:* ${dados.cupom}
+*Valor final:* ${preco.textContent}`
 
     const msgcoded = encodeURIComponent(msg)
     const num = "554896375283"
@@ -41,5 +62,3 @@ info.addEventListener("submit", (e)=>{
 
     window.open(url, "_blank")
 })
-
-
