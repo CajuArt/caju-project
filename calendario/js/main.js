@@ -8,6 +8,7 @@ const precoOriginal = 98;
 const descontos = {
     FLORZINHA: 20,
     VITYEVOLT: 20,
+    CAMILAG:20,
     CLUBDALMATA: 15
 };
 
