@@ -9,7 +9,7 @@ const descontos = {
     FLORZINHA: 20,
     VITYEVOLT: 20,
     CAMILAG:20,
-    CLUBDALMATA: 15
+    CLUBDALMATA: 20
 };
 
 // Aplicação do desconto
